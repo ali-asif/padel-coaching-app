@@ -20,8 +20,8 @@ export default function NavBar() {
     <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          <Link href="/">
-            <div className="flex items-center gap-2 cursor-pointer" data-testid="link-home">
+          <Link href="/" data-testid="link-home">
+            <div className="flex items-center gap-2 cursor-pointer">
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                 <span className="text-primary-foreground font-bold text-lg">P</span>
               </div>
@@ -31,15 +31,15 @@ export default function NavBar() {
 
           <div className="hidden md:flex items-center gap-6">
             {navItems.map((item) => (
-              <Link key={item.path} href={item.path}>
-                <a
-                  className={`text-sm font-medium transition-colors hover:text-primary ${
-                    location === item.path ? "text-primary" : "text-muted-foreground"
-                  }`}
-                  data-testid={`link-${item.label.toLowerCase()}`}
-                >
-                  {item.label}
-                </a>
+              <Link 
+                key={item.path} 
+                href={item.path}
+                className={`text-sm font-medium transition-colors hover:text-primary ${
+                  location === item.path ? "text-primary" : "text-muted-foreground"
+                }`}
+                data-testid={`link-${item.label.toLowerCase()}`}
+              >
+                {item.label}
               </Link>
             ))}
           </div>
@@ -72,15 +72,15 @@ export default function NavBar() {
         <div className="md:hidden border-t bg-background">
           <div className="px-6 py-4 space-y-3">
             {navItems.map((item) => (
-              <Link key={item.path} href={item.path}>
-                <a
-                  className={`block py-2 text-sm font-medium ${
-                    location === item.path ? "text-primary" : "text-muted-foreground"
-                  }`}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
+              <Link 
+                key={item.path} 
+                href={item.path}
+                className={`block py-2 text-sm font-medium ${
+                  location === item.path ? "text-primary" : "text-muted-foreground"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.label}
               </Link>
             ))}
             <div className="flex gap-2 pt-4 border-t">
